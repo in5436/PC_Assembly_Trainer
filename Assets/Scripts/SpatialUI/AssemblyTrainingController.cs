@@ -26,6 +26,8 @@ public class AssemblyTrainingController : MonoBehaviour
 
     [Header("Results interface")]
     [SerializeField] private TMP_Text resultsText;
+    [Header("Network telemetry (optional)")]
+    [SerializeField] private TrainingTelemetry telemetry;
 
     [Header("Scene references")]
     [SerializeField] private WorkshopPanelController panelController;
@@ -349,6 +351,14 @@ public class AssemblyTrainingController : MonoBehaviour
         resultsText.text += saved
             ? "\nРезультат збережено."
             : "\nПомилка збереження результату.";
+
+        if (telemetry != null)
+        {
+            telemetry.SubmitResult(
+                JsonUtility.ToJson(lastResult),
+                lastResult.sessionId
+            );
+        }
     }
 
     private bool SaveResult()
