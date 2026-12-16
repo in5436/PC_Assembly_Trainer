@@ -77,3 +77,7 @@ crashlytics-build.properties
 # Local REST server data
 /Server/training_results.jsonl
 /Server/__pycache__/
+
+# Local Meta XR DevAgent settings
+/Assets/Resources/DevAgentSettings.asset
+/Assets/Resources/DevAgentSettings.asset.meta
